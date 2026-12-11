@@ -1,0 +1,150 @@
+{
+ "source": "Nutrition5k (Google Research), CC BY 4.0, official RGB test split",
+ "selection": "first 8 of a seeded random draw (seed 20261221); not hand-picked",
+ "samples": [
+  {
+   "file": "sample1.jpg",
+   "dish_id": "dish_1561739188",
+   "scale_grams": 143.0,
+   "label": "sweet potato + berries",
+   "ingredients": [
+    {
+     "name": "sweet potato",
+     "grams": 82.0
+    },
+    {
+     "name": "berries",
+     "grams": 61.0
+    }
+   ],
+   "suggest_item": "Rice, potatoes & grains"
+  },
+  {
+   "file": "sample2.jpg",
+   "dish_id": "dish_1565020926",
+   "scale_grams": 489.0,
+   "label": "berries + sweet potato",
+   "ingredients": [
+    {
+     "name": "berries",
+     "grams": 132.0
+    },
+    {
+     "name": "sweet potato",
+     "grams": 91.7
+    },
+    {
+     "name": "egg whites",
+     "grams": 91.0
+    }
+   ],
+   "suggest_item": "Cut fruit"
+  },
+  {
+   "file": "sample3.jpg",
+   "dish_id": "dish_1565898230",
+   "scale_grams": 500.0,
+   "label": "beef + salmon",
+   "ingredients": [
+    {
+     "name": "beef",
+     "grams": 177.2
+    },
+    {
+     "name": "salmon",
+     "grams": 97.2
+    },
+    {
+     "name": "green beans",
+     "grams": 58.5
+    }
+   ],
+   "suggest_item": "Hot protein"
+  },
+  {
+   "file": "sample4.jpg",
+   "dish_id": "dish_1558031237",
+   "scale_grams": 93.0,
+   "label": "cantaloupe",
+   "ingredients": [
+    {
+     "name": "cantaloupe",
+     "grams": 93.0
+    }
+   ],
+   "suggest_item": "Cut fruit"
+  },
+  {
+   "file": "sample5.jpg",
+   "dish_id": "dish_1563909507",
+   "scale_grams": 151.0,
+   "label": "green beans + spinach (raw)",
+   "ingredients": [
+    {
+     "name": "green beans",
+     "grams": 84.8
+    },
+    {
+     "name": "spinach (raw)",
+     "grams": 33.5
+    },
+    {
+     "name": "olive oil",
+     "grams": 8.9
+    }
+   ],
+   "suggest_item": "Cooked vegetables"
+  },
+  {
+   "file": "sample6.jpg",
+   "dish_id": "dish_1563208439",
+   "scale_grams": 96.0,
+   "label": "raspberries + chicken apple sausage",
+   "ingredients": [
+    {
+     "name": "raspberries",
+     "grams": 57.0
+    },
+    {
+     "name": "chicken apple sausage",
+     "grams": 39.0
+    }
+   ],
+   "suggest_item": "Cut fruit"
+  },
+  {
+   "file": "sample7.jpg",
+   "dish_id": "dish_1564773876",
+   "scale_grams": 219.0,
+   "label": "salmon + cherry tomatoes",
+   "ingredients": [
+    {
+     "name": "salmon",
+     "grams": 64.6
+    },
+    {
+     "name": "cherry tomatoes",
+     "grams": 59.2
+    },
+    {
+     "name": "broccoli",
+     "grams": 58.0
+    }
+   ],
+   "suggest_item": "Hot protein"
+  },
+  {
+   "file": "sample8.jpg",
+   "dish_id": "dish_1558639482",
+   "scale_grams": 29.0,
+   "label": "corn on the cob",
+   "ingredients": [
+    {
+     "name": "corn on the cob",
+     "grams": 29.0
+    }
+   ],
+   "suggest_item": "Cooked vegetables"
+  }
+ ]
+}

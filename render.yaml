@@ -1,0 +1,11 @@
+# Render blueprint (mirror of the Deployxa deployment). Free plan: the demo database
+# lives on the instance's temporary disk and is re-seeded whenever the service restarts.
+services:
+  - type: web
+    name: binsnap-ledger
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: BINSNAP_DB
+        value: /tmp/binsnap.db

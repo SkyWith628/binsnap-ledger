@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BinSnap Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">BinSnap <span>Ledger</span></div>
+  <nav aria-label="Sections">
+    <button data-tab="snap" class="active">Snap</button>
+    <button data-tab="dashboard">Ledger</button>
+    <button data-tab="plan">Prep plan</button>
+    <button data-tab="evidence">Evidence</button>
+    <button data-tab="log">Manual log</button>
+  </nav>
+</header>
+<p class="demo-note" id="demo-note">Demo canteen. The five weeks of ledger history are synthetic. The sample photos are real cafeteria dishes from Google's Nutrition5k dataset, each with the weight a scale measured.</p>
+
+<main>
+  <!-- SNAP -->
+  <section id="snap" class="tab active">
+    <div class="snap-grid">
+      <div class="capture">
+        <h1>Photograph what you're about to bin.</h1>
+        <p class="lede">You get grams and cost from the photo. When the photo isn't enough, BinSnap asks for the scale instead of guessing.</p>
+        <label class="shoot" tabindex="0" id="shoot-label">
+          <input type="file" id="photo-input" accept="image/*" capture="environment" hidden>
+          Take or choose a photo
+        </label>
+        <p class="muted" id="vision-off" hidden></p>
+        <h2>No camera handy? Try a sample</h2>
+        <p class="muted">Eight dishes drawn at random from the test split. Not picked for looking good.</p>
+        <div class="samples" id="samples"></div>
+      </div>
+
+      <div class="readout" id="readout" aria-live="polite">
+        <div class="empty" id="readout-empty">
+          <p>The estimate appears here.</p>
+          <p class="muted">Pick a sample on the left to see one in a few seconds.</p>
+        </div>
+        <div id="readout-body" hidden>
+          <div class="readout-top">
+            <img id="snap-thumb" alt="The photo being estimated">
+            <div>
+              <div class="grams"><span id="snap-grams">–</span><small>g</small></div>
+              <div class="cost" id="snap-cost"></div>
+            </div>
+          </div>
+          <div class="range" id="range-box">
+            <div class="range-track"><div class="range-fill" id="range-fill"></div><div class="range-est" id="range-est"></div><div class="range-truth" id="range-truth" hidden></div></div>
+            <div class="range-labels"><span id="range-lo"></span><span id="range-mid">9 times in 10 the true weight is in this range</span><span id="range-hi"></span></div>
+          </div>
+          <div class="verdict" id="verdict"></div>
+          <p class="reader muted" id="reader" hidden></p>
+          <form id="snap-form">
+            <div class="row2">
+              <label>What is it? <select name="item_id" id="snap-item" required></select></label>
+              <label>Why is it being binned? <select name="reason" id="snap-reason"></select></label>
+            </div>
+            <label id="scale-field">Scale weight in grams
+              <input type="number" name="scale_grams" id="scale-input" min="1" step="1" inputmode="numeric" placeholder="e.g. 240">
+              <button type="button" class="link" id="use-dataset" hidden></button>
+            </label>
+            <div class="actions">
+              <button type="submit" id="snap-submit">Log it</button>
+              <button type="button" class="ghost" id="toggle-scale"></button>
+            </div>
+            <p class="msg" id="snap-msg"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="kitchen" id="kitchen"></div>
+    <h2>Recent snaps</h2>
+    <div class="snaplist" id="snaplist"><p class="muted">Nothing snapped yet.</p></div>
+  </section>
+
+  <!-- LEDGER -->
+  <section id="dashboard" class="tab">
+    <p class="lede">What the bin cost over the last <b id="range-days">28</b> days <span class="muted" id="range"></span></p>
+    <div class="kpis">
+      <div class="kpi"><div class="label">Food wasted</div><div class="value" id="k-kg">–</div><div class="sub" id="k-kg-wk"></div></div>
+      <div class="kpi"><div class="label">Money lost</div><div class="value" id="k-cost">–</div><div class="sub" id="k-cost-wk"></div></div>
+      <div class="kpi"><div class="label">Emissions, estimated</div><div class="value" id="k-co2">–</div><div class="sub">kg CO₂e, FAO average factor</div></div>
+      <div class="kpi accent"><div class="label">Avoidable next week</div><div class="value" id="k-save">–</div><div class="sub" id="k-save-sub"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Daily waste, kg</h3><div id="chart-daily" class="chart"></div></div>
+      <div class="card"><h3>Why it was thrown away</h3><div id="chart-reason" class="chart"></div></div>
+    </div>
+    <div class="card"><h3>Costliest items</h3><div id="chart-items" class="chart"></div></div>
+  </section>
+
+  <!-- PLAN -->
+  <section id="plan" class="tab">
+    <div class="plan-head">
+      <div>
+        <p class="lede">How much to prep for <b id="plan-day"></b></p>
+        <p class="muted">Based on what was actually used on the same weekday over the last 6 weeks.</p>
+      </div>
+      <label class="slider">Cover demand on
+        <input type="range" id="sl" min="0.6" max="0.97" step="0.01" value="0.85">
+        <b id="sl-val">85%</b> of days
+      </label>
+    </div>
+    <div class="days" id="day-picker"></div>
+    <div class="scroll"><table class="recs">
+      <thead><tr><th>Item</th><th>Usual</th><th>Prep</th><th>Waste per day, now → after</th><th>Saves</th><th>Why</th></tr></thead>
+      <tbody id="recs-body"></tbody>
+    </table></div>
+    <p class="muted" id="plan-week"></p>
+  </section>
+
+  <!-- EVIDENCE -->
+  <section id="evidence" class="tab">
+    <h1>How wrong is a photo?</h1>
+    <p class="lede">Measured on <span id="ev-n">735</span> real cafeteria dishes that were photographed from above and weighed on a scale (Nutrition5k, Google Research, CC BY 4.0). None of them were used to train the estimator.</p>
+    <div id="evidence-body"><p class="muted">Loading the evaluation results…</p></div>
+  </section>
+
+  <!-- MANUAL LOG -->
+  <section id="log" class="tab">
+    <div class="grid2">
+      <form class="card" id="waste-form">
+        <h3>Log waste without a photo</h3>
+        <label>Item <select name="item_id" id="item-select" required></select></label>
+        <label>Date <input type="date" name="day" required></label>
+        <label>Quantity <input type="number" name="qty" step="0.1" min="0.1" required> <span id="unit-hint" class="muted"></span></label>
+        <label>Reason <select name="reason" id="reason-select"></select></label>
+        <label>Note <input name="note" maxlength="200" placeholder="optional"></label>
+        <button type="submit">Add waste entry</button>
+        <p class="msg" id="waste-msg"></p>
+      </form>
+      <form class="card" id="prep-form">
+        <h3>Log how much was prepped</h3>
+        <label>Item <select name="item_id" id="item-select-2" required></select></label>
+        <label>Date <input type="date" name="day" required></label>
+        <label>Quantity prepped <input type="number" name="qty" step="0.1" min="0" required></label>
+        <button type="submit">Save prep</button>
+        <p class="msg" id="prep-msg"></p>
+        <hr>
+        <button type="button" class="ghost" id="reset-demo">Reset the demo canteen</button>
+        <button type="button" class="ghost" id="reset-kitchen">Forget calibration (cold start)</button>
+      </form>
+    </div>
+    <div class="card"><h3>Recent entries</h3><div class="scroll"><table class="recent"><tbody id="recent-body"></tbody></table></div></div>
+  </section>
+</main>
+
+<footer class="muted">BinSnap Ledger, built for Arbiter Hacks V1, Rethinking Waste. Sample photos and evaluation data: Nutrition5k, Google Research, CC BY 4.0.</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
