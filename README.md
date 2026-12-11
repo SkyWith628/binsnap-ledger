@@ -4,7 +4,7 @@
 
 Built for [Arbiter Hacks V1](https://arbiter-hacks-v1.devpost.com/), Theme Track: Rethinking Waste.
 
-- Live demo: _link added at submission_
+- Live demo: https://binsnap-ledger.deployxa.online (mirror: https://binsnap-ledger.onrender.com, free tier, first load can take about a minute)
 - 2-minute video: _link added at submission_
 - For judges in a hurry: [JUDGES.md](JUDGES.md)
 
